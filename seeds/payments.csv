@@ -1,0 +1,6 @@
+payment_id,order_id,payment_method,amount,payment_status,payment_date
+5001,1001,credit_card,70.00,success,2026-07-01
+5002,1002,paypal,80.00,success,2026-07-02
+5003,1003,cash,135.00,pending,2026-07-03
+5004,1004,credit_card,60.00,failed,2026-07-04
+5005,1005,paypal,160.00,success,2026-07-05
