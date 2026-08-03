@@ -1,0 +1,7 @@
+data_testing_lab:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data_testing_lab.duckdb
+      threads: 4

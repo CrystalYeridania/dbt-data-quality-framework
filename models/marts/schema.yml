@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: Tabla final de ventas para análisis.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: total_amount
+        tests:
+          - not_null

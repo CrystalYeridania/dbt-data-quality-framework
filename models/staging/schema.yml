@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Clientes limpios y estandarizados.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        tests:
+          - not_null
+      - name: email
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: Catálogo limpio de productos.
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+      - name: price
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: Órdenes limpias y tipadas.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['completed', 'cancelled', 'pending']
+      - name: quantity
+        tests:
+          - not_null

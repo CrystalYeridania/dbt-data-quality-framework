@@ -1,0 +1,26 @@
+name: data_testing_lab
+version: "1.0.0"
+config-version: 2
+
+profile: data_testing_lab
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - target
+  - dbt_packages
+  - logs
+
+models:
+  data_testing_lab:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  data_testing_lab:
+    +quote_columns: false
