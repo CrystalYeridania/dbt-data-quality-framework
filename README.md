@@ -1,4 +1,4 @@
-# Data Testing Lab
+# dbt-data-quality-framework
 
 Mini proyecto para aprender data testing desde cero usando:
 

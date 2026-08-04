@@ -52,3 +52,32 @@ models:
       - name: quantity
         tests:
           - not_null
+
+  - name: stg_payments
+    description: Pagos limpios y estandarizados.
+    columns:
+      - name: payment_id
+        tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+
+      - name: amount
+        tests:
+          - not_null
+
+      - name: payment_status
+        tests:
+          - accepted_values:
+              values: ['success', 'pending', 'failed']
+
+      - name: payment_method
+        tests:
+          - accepted_values:
+              values: ['credit_card', 'paypal', 'cash']

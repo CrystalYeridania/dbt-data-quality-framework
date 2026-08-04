@@ -1,0 +1,102 @@
+version: 1
+
+rules:
+  - id: DQ-001
+    title: Completed orders require a successful payment
+    domain: orders
+    dimension: consistency
+    severity: critical
+    business_owner: finance
+    description: >
+      Every order with status completed must have at least one related
+      payment with status success.
+    implemented_by: tests/assert_completed_orders_have_successful_payment.sql
+    status: implemented
+
+  - id: DQ-002
+    title: Order quantity must be positive
+    domain: orders
+    dimension: validity
+    severity: critical
+    business_owner: sales
+    description: >
+      Order quantities must be greater than zero.
+    implemented_by: tests/assert_positive_order_quantity.sql
+    status: implemented
+
+  - id: DQ-003
+    title: Product prices must be positive
+    domain: products
+    dimension: validity
+    severity: critical
+    business_owner: catalog
+    description: >
+      Product prices must be greater than zero.
+    implemented_by: tests/assert_positive_product_prices.sql
+    status: implemented
+
+  - id: DQ-004
+    title: Inventory cannot be negative
+    domain: inventory
+    dimension: validity
+    severity: critical
+    business_owner: operations
+    description: >
+      Current stock quantity may be zero, but it cannot be negative.
+    implemented_by: tests/assert_non_negative_inventory.sql
+    status: implemented
+
+  - id: DQ-005
+    title: Orders cannot have future dates
+    domain: orders
+    dimension: validity
+    severity: medium
+    business_owner: sales
+    description: >
+      An order date cannot be later than the current system date.
+    implemented_by: tests/assert_no_future_orders.sql
+    status: implemented
+
+  - id: DQ-006
+    title: Order status must use an approved value
+    domain: orders
+    dimension: validity
+    severity: high
+    business_owner: sales
+    description: >
+      Order status must be completed, pending, or cancelled.
+    implemented_by: models/staging/schema.yml
+    status: implemented
+
+  - id: DQ-007
+    title: Payment status must use an approved value
+    domain: payments
+    dimension: validity
+    severity: high
+    business_owner: finance
+    description: >
+      Payment status must be success, pending, or failed.
+    implemented_by: models/staging/schema.yml
+    status: implemented
+
+  - id: DQ-008
+    title: Payments must reference an existing order
+    domain: payments
+    dimension: integrity
+    severity: critical
+    business_owner: finance
+    description: >
+      Every payment order_id must exist in the orders dataset.
+    implemented_by: models/staging/schema.yml
+    status: implemented
+
+  - id: DQ-009
+    title: Inventory must reference an existing product
+    domain: inventory
+    dimension: integrity
+    severity: critical
+    business_owner: operations
+    description: >
+      Every inventory product_id must exist in the product catalog.
+    implemented_by: models/staging/schema.yml
+    status: implemented
