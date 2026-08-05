@@ -1,76 +1,202 @@
-# dbt-data-quality-framework
+# 🚀 dbt Data Quality Engineering Framework
 
-Mini proyecto para aprender data testing desde cero usando:
+> End-to-end Data Quality Framework built with **dbt Core**, **DuckDB**, **SQL**, **Python**, and **GitHub** following a professional development workflow.
 
-- Git y GitHub
+---
+
+## 📌 Overview
+
+Data quality issues can propagate through analytics pipelines and generate incorrect business decisions.
+
+This project demonstrates how to build a reusable Data Quality Framework using dbt to validate datasets, implement business rules, automate testing, and document data quality processes.
+
+Instead of focusing only on SQL transformations, the project applies **Quality Engineering practices** to analytical data pipelines.
+
+---
+
+# 🏗️ Architecture
+
+```text
+CSV Sources
+      │
+      ▼
+dbt Seeds
+      │
+      ▼
+Staging Models
+      │
+      ▼
+Intermediate Models
+      │
+      ▼
+Mart Models
+      │
+      ▼
+Generic Tests
+Business Rule Tests
+      │
+      ▼
+Data Quality Report
+```
+
+---
+
+# 💻 Technology Stack
+
 - dbt Core
 - DuckDB
-- Pruebas genéricas de dbt
-- Pruebas SQL personalizadas
-- Validación de reglas de negocio
+- SQL
+- Python
+- Git
+- GitHub
+- DBeaver
 
-## Caso de negocio
+---
 
-Una tienda recibe datos de clientes, productos y órdenes. El objetivo es construir
-un modelo de ventas confiable y detectar problemas de calidad antes de que lleguen
-a un dashboard.
+# 📂 Data Domains
 
-## Ejecutar el proyecto
+This project validates data across multiple business domains.
 
-```bash
-python -m venv .venv
-```
+| Domain | Description |
+|---------|-------------|
+| Customers | Customer information |
+| Products | Product catalog |
+| Orders | Customer orders |
+| Payments | Payment transactions |
+| Inventory | Product inventory |
 
-Activar el entorno:
+---
 
-Windows PowerShell:
+# ✅ Data Quality Strategy
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+The framework combines multiple validation techniques.
 
-macOS/Linux:
+### Built-in dbt Generic Tests
 
-```bash
-source .venv/bin/activate
-```
+- not_null
+- unique
+- relationships
+- accepted_values
 
-Instalar dependencias:
+### Custom Generic Tests
+
+- positive_number
+
+### Singular Tests
+
+Business-specific SQL validations such as:
+
+- Completed orders require successful payment
+- Inventory cannot contain negative quantities
+- Orders cannot reference discontinued products
+
+---
+
+# 📋 Business Rules
+
+Examples of implemented business rules:
+
+- Customer IDs cannot be null.
+- Customer email addresses must be unique.
+- Order status must be:
+  - completed
+  - pending
+  - cancelled
+- Product price must be greater than zero.
+- Completed orders must have a successful payment.
+- Inventory quantity cannot be negative.
+
+---
+
+# 📊 Documentation
+
+The repository includes:
+
+- Test Strategy
+- Test Matrix
+- Business Rules Catalog
+- Data Quality Report
+
+---
+
+# ▶️ Running the Project
+
+Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Validar conexión:
-
-```bash
-dbt debug --profiles-dir .
-```
-
-Cargar datos y ejecutar modelos:
-
-```bash
-dbt seed --profiles-dir .
-dbt run --profiles-dir .
-```
-
-Ejecutar pruebas:
-
-```bash
-dbt test --profiles-dir .
-```
-
-Ejecutar todo:
+Build the entire pipeline
 
 ```bash
 dbt build --profiles-dir .
 ```
 
-## Aprendizajes
+Generate documentation
 
-1. Validar claves primarias.
-2. Detectar valores nulos.
-3. Validar relaciones entre tablas.
-4. Restringir valores permitidos.
-5. Probar reglas de negocio con SQL.
-6. Investigar y corregir fallos de datos.
+```bash
+dbt docs generate --profiles-dir .
+```
+
+Generate the Data Quality Report
+
+```bash
+python reports/generate_quality_report.py
+```
+
+---
+
+# 📁 Project Structure
+
+```text
+dbt-data-quality-framework/
+
+├── models/
+│   ├── staging/
+│   ├── intermediate/
+│   └── marts/
+│
+├── macros/
+├── tests/
+├── seeds/
+├── quality_rules/
+├── reports/
+├── documentation/
+├── README.md
+```
+
+---
+
+# 🎯 Learning Objectives
+
+This project demonstrates knowledge of:
+
+- Data Quality Engineering
+- dbt Core
+- SQL-based data validation
+- Generic and Singular Tests
+- Business Rule validation
+- Git workflow (feature branches, pull requests, merge)
+- Automated quality reporting
+- Technical documentation
+
+---
+
+# 🚀 Future Improvements
+
+- GitHub Actions CI/CD
+- Automated dbt documentation publishing
+- Support for additional warehouses
+- Data freshness monitoring
+- Data quality metrics dashboard
+
+---
+
+# 👩‍💻 Author
+
+**Crystal Feliz Delgado**
+
+Senior QA Automation Engineer
+
+Focused on Quality Engineering, API Testing, Data Quality and Test Automation.
